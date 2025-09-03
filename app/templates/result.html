@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enhanced Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        pre {
+            white-space: pre-wrap;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: Consolas, monospace;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 800px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Enhanced Resume</h1>
+
+        <pre>{{ enhanced }}</pre>
+
+        <div class="actions">
+            <!-- Button to go back to the input form -->
+            <form action="/" method="get">
+                <button type="submit">Enhance Another</button>
+            </form>
+
+            <!-- Optional: Button to download as PDF -->
+            <form action="/download" method="post">
+                <input type="hidden" name="enhanced_text" value="{{ enhanced | tojson | safe }}">
+                <button type="submit">Download as PDF</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

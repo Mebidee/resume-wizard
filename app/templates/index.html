@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Enhancer</title>
+    <link rel="stylesheet" href="C:\Users\USER\Documents\tech_project\resume_enhancer\static\style.css">
+    <script>
+        function toggleResumeInput() {
+            const method = document.getElementById("input_method").value;
+            document.getElementById("upload_section").style.display = method === "upload" ? "block" : "none";
+            document.getElementById("generate_section").style.display = method === "generate" ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Resume Enhancer</h1>
+        <form action="/enhance" method="POST" enctype="multipart/form-data">
+            <label for="input_method">Choose Resume Input Method:</label>
+            <select id="input_method" name="input_method" onchange="toggleResumeInput()">
+                <option value="upload">Upload My Resume</option>
+                <option value="generate">Let AI Generate One</option>
+            </select>
+
+            <div id="upload_section" class="form-section">
+                <label for="resume_file">Upload Resume (TXT or PDF):</label>
+                <input type="file" name="resume_file" accept=".txt,.pdf">
+            </div>
+
+            <div id="generate_section" class="form-section" style="display: none;">
+                <label for="basic_info">Provide Your Basic Info (education, experience, skills):</label>
+                <textarea name="basic_info" rows="6" placeholder="E.g. B.Sc. Computer Science, 3 years as developer..."></textarea>
+            </div>
+
+            <div class="form-section">
+                <label for="job_description">Paste the Job Description:</label>
+                <textarea name="job_description" rows="6" placeholder="Copy and paste the job description here..." required></textarea>
+            </div>
+
+            <div class="form-section">
+                <button type="submit">Enhance Resume</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
